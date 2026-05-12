@@ -1,36 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-
   --font-mono:
     "JetBrains Mono", "IBM Plex Mono", "SF Mono", ui-monospace, Menlo,
     Consolas, monospace;
 
-  /* Background ramp — dark terminal */
-  --color-term-bg: #0a0a0b;       /* page */
-  --color-term-panel: #111114;    /* ladder background */
-  --color-term-row: #15151a;      /* row hover / center band */
-  --color-term-border: #1f1f25;   /* hairline separators */
-  --color-term-mid: #2a2a32;      /* mid line / last trade band */
+  --color-term-bg: #0a0a0b;
+  --color-term-panel: #111114;
+  --color-term-row: #15151a;
+  --color-term-border: #1f1f25;
+  --color-term-mid: #2a2a32;
 
-  /* Text */
-  --color-term-text: #d4d4d8;     /* default */
-  --color-term-muted: #6b6b75;    /* labels, dim */
-  --color-term-strong: #fafafa;   /* prices, headers */
+  --color-term-text: #d4d4d8;
+  --color-term-muted: #6b6b75;
+  --color-term-strong: #fafafa;
 
-  /* Semantic — bid (buy) and ask (sell). Bloomberg-ish saturation. */
-  --color-bid: #16a34a;           /* green-600 */
-  --color-bid-soft: #052e16;      /* green-950 */
-  --color-ask: #dc2626;           /* red-600 */
-  --color-ask-soft: #450a0a;      /* red-950 */
+  --color-bid: #16a34a;
+  --color-ask: #dc2626;
 
-  /* Flash colors — used by imperative classList toggle in row component */
   --color-flash-up: rgba(22, 163, 74, 0.55);
   --color-flash-down: rgba(220, 38, 38, 0.55);
 }
 
-/* Reset the few globals from the Vite template that would fight the
- * terminal look (centered #root, light bg, system font). */
 html,
 body,
 #root {

@@ -23,6 +23,7 @@ export const LadderRow = memo(function LadderRow({
   const bidRef = useRef<HTMLTableCellElement | null>(null);
   const askRef = useRef<HTMLTableCellElement | null>(null);
 
+  // Flash via classList — no extra render to add / remove the highlight.
   useEffect(() => {
     if (!level || !level.lastSide || !level.lastDelta) return;
     const cell = level.lastSide === "bid" ? bidRef.current : askRef.current;

@@ -16,14 +16,13 @@ export interface MockFeedHandle {
 export function useMockFeed(opts: MockFeedOptions = {}): MockFeedHandle {
   const { minDelayMs = 100, maxDelayMs = 250, autoStart = true } = opts;
 
-  // Latest options visible to the tick closure via ref.
   const delayRef = useRef({ minDelayMs, maxDelayMs });
   delayRef.current = { minDelayMs, maxDelayMs };
 
   const timerRef = useRef<number | null>(null);
   const runningRef = useRef(false);
-
   const ctrlRef = useRef<MockFeedHandle | null>(null);
+
   if (ctrlRef.current === null) {
     const tick = () => {
       if (!runningRef.current) return;
@@ -52,8 +51,7 @@ export function useMockFeed(opts: MockFeedOptions = {}): MockFeedHandle {
       }
 
       const { minDelayMs: lo, maxDelayMs: hi } = delayRef.current;
-      const delay = lo + Math.random() * (hi - lo);
-      timerRef.current = window.setTimeout(tick, delay);
+      timerRef.current = window.setTimeout(tick, lo + Math.random() * (hi - lo));
     };
 
     ctrlRef.current = {

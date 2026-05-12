@@ -25,7 +25,6 @@ export function toPriceKey(price: number, inst: Instrument): PriceKey {
   return price.toFixed(inst.displayDecimals);
 }
 
-/** Synthetic book centered on `midPrice`. Bids below mid, asks above. */
 export function seedLadder(
   inst: Instrument,
   midPrice: number,
@@ -55,6 +54,7 @@ export interface LadderState {
   readonly levels: Record<PriceKey, PriceLevel>;
   readonly sortedKeys: readonly PriceKey[];
   readonly tickSeq: number;
+
   enqueueDelta: (delta: DeltaTick) => void;
   reset: (instrument: Instrument, levels: PriceLevel[]) => void;
 }
@@ -107,7 +107,9 @@ export const useLadderStore = create<LadderState>()(
           }
           return {
             levels: next,
-            sortedKeys: needResort ? sortDesc(Object.keys(next)) : state.sortedKeys,
+            sortedKeys: needResort
+              ? sortDesc(Object.keys(next))
+              : state.sortedKeys,
             tickSeq: state.tickSeq + 1,
           };
         });
@@ -132,8 +134,6 @@ export const useLadderStore = create<LadderState>()(
   })),
 );
 
-/** Stable selector factory. Identity matters for `store.subscribe(...)`
- * calls outside React (the row uses this to flash imperatively). */
 export const selectVersion =
   (pk: PriceKey) =>
   (s: LadderState): number =>
